@@ -254,12 +254,16 @@ impl LibraryList {
                     identifier: "HAMBURG".to_string(),
                     name: "Hamburg".to_string(),
                     subtitle: "Staats und Universitätsbibliothek Hamburg".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-18)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-18".to_string(),
+                    },
+                    // PAIA has no catalog search, the library keeps searching its LBS OPAC
+                    search_api: Some(API::Opc4v2_13Vzg6 {
                         base_url: "https://kataloge.hh.gbv.de".to_string(),
                         catalog_url: "https://kataloge.hh.gbv.de/DB=1".to_string(),
                         user_query_key: "1000".to_string(),
-                    },
-                    search_api: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -419,18 +423,40 @@ mod tests {
     }
 
     #[test]
+    fn hamburg_searches_its_opac_and_signs_in_to_paia() {
+        let hamburg = LibraryList::new()
+            .library_for_identifier("HAMBURG")
+            .unwrap();
+
+        assert_eq!(
+            hamburg.api,
+            API::Paia {
+                base_url: "https://paia.gbv.de/DE-18".to_string(),
+            }
+        );
+        assert_eq!(
+            hamburg.search_api(),
+            API::Opc4v2_13Vzg6 {
+                base_url: "https://kataloge.hh.gbv.de".to_string(),
+                catalog_url: "https://kataloge.hh.gbv.de/DB=1".to_string(),
+                user_query_key: "1000".to_string(),
+            }
+        );
+        assert!(hamburg.enabled_for_search);
+        assert!(hamburg.enabled_for_login);
+    }
+
+    #[test]
     fn stabikat_is_not_a_separate_library() {
         assert_eq!(LibraryList::new().library_for_identifier("STABIKAT"), None);
     }
 
     #[test]
     fn libraries_without_search_api_search_with_their_api() {
-        let hamburg = LibraryList::new()
-            .library_for_identifier("HAMBURG")
-            .unwrap();
+        let haw = LibraryList::new().library_for_identifier("HAW").unwrap();
 
-        assert_eq!(hamburg.search_api, None);
-        assert_eq!(hamburg.search_api(), hamburg.api);
+        assert_eq!(haw.search_api, None);
+        assert_eq!(haw.search_api(), haw.api);
     }
 
     #[test]
