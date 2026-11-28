@@ -15,10 +15,9 @@ impl LibraryList {
                     identifier: "BERLIN".to_string(),
                     name: "Berlin".to_string(),
                     subtitle: "Staatsbibliothek Preußischer Kulturbesitz".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://lbssbb.gbv.de".to_string(),
-                        catalog_url: "https://lbssbb.gbv.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-1)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-1".to_string(),
                     },
                     // the K10plus SRU interface serves the catalog of the Staatsbibliothek, its
                     // StabiKat (https://stabikat.de) puts its VuFind behind a human verification
@@ -399,13 +398,15 @@ mod tests {
     use crate::model::API;
 
     #[test]
-    fn berlin_searches_k10plus_and_signs_in_to_its_opac() {
+    fn berlin_searches_k10plus_and_signs_in_to_paia() {
         let berlin = LibraryList::new().library_for_identifier("BERLIN").unwrap();
 
-        assert!(matches!(
+        assert_eq!(
             berlin.api,
-            API::Opc4v2_13Vzg6 { ref base_url, .. } if base_url == "https://lbssbb.gbv.de"
-        ));
+            API::Paia {
+                base_url: "https://paia.gbv.de/DE-1".to_string(),
+            }
+        );
         assert_eq!(
             berlin.search_api(),
             API::K10plusSru {

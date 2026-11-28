@@ -109,6 +109,8 @@ impl SearchDetailScraper {
                 .search_detail(client, xml)
                 .await
             }
+            // PAIA is a patron API without a catalog, PAIA libraries search via `search_api`
+            crate::model::API::Paia { .. } => Err(PaperError::NotImplementedError),
         }
     }
 }
