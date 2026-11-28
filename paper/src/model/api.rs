@@ -19,6 +19,12 @@ pub enum API {
         database: String,
         record_page_url: Option<String>,
     },
+    /// The PAIA patron API of a GBV library, e.g. `https://paia.gbv.de/DE-1` for the
+    /// Staatsbibliothek zu Berlin. It is used to sign in and to load and renew loans and fees.
+    /// https://gbv.github.io/paia/paia.html
+    Paia {
+        base_url: String,
+    },
 }
 
 impl API {
@@ -28,6 +34,7 @@ impl API {
             API::Opc4v2_13Vzg6 { base_url, .. } => base_url.clone(),
             API::VuFind { base_url } => base_url.trim_end_matches('/').to_string(),
             API::K10plusSru { .. } => "https://sru.k10plus.de".to_string(),
+            API::Paia { base_url } => base_url.trim_end_matches('/').to_string(),
         }
     }
 
@@ -35,7 +42,7 @@ impl API {
         match self {
             API::HamburgPublic => "https://buecherhallen.de".to_string(),
             API::Opc4v2_13Vzg6 { catalog_url, .. } => catalog_url.clone(),
-            API::VuFind { .. } | API::K10plusSru { .. } => self.base_url(),
+            API::VuFind { .. } | API::K10plusSru { .. } | API::Paia { .. } => self.base_url(),
         }
     }
 
@@ -43,6 +50,7 @@ impl API {
         match self {
             API::HamburgPublic => None,
             API::Opc4v2_13Vzg6 { .. } => Some(format!("{}/LBS_WEB/login", self.base_url().clone())),
+            API::Paia { .. } => Some(format!("{}/auth/login", self.base_url())),
             API::VuFind { .. } | API::K10plusSru { .. } => None,
         }
     }
@@ -55,7 +63,7 @@ impl API {
                 "{}/LBS_WEB/borrower/loans.htm",
                 self.base_url().clone()
             )),
-            API::VuFind { .. } | API::K10plusSru { .. } => None,
+            API::VuFind { .. } | API::K10plusSru { .. } | API::Paia { .. } => None,
         }
     }
 
@@ -63,7 +71,7 @@ impl API {
         match self {
             API::HamburgPublic => None,
             API::Opc4v2_13Vzg6 { user_query_key, .. } => Some(user_query_key.clone()),
-            API::VuFind { .. } | API::K10plusSru { .. } => None,
+            API::VuFind { .. } | API::K10plusSru { .. } | API::Paia { .. } => None,
         }
     }
 }
@@ -126,6 +134,22 @@ mod tests {
         assert_eq!(api_config.base_url(), "https://sru.k10plus.de");
         assert_eq!(api_config.catalog_url(), "https://sru.k10plus.de");
         assert_eq!(api_config.login_url(), None);
+        assert_eq!(api_config.session_url(), None);
+        assert_eq!(api_config.user_query_key(), None);
+    }
+
+    #[test]
+    fn test_paia_urls() {
+        let api_config = API::Paia {
+            base_url: String::from("https://paia.gbv.de/DE-1/"),
+        };
+
+        assert_eq!(api_config.base_url(), "https://paia.gbv.de/DE-1");
+        assert_eq!(api_config.catalog_url(), "https://paia.gbv.de/DE-1");
+        assert_eq!(
+            api_config.login_url(),
+            Some("https://paia.gbv.de/DE-1/auth/login".to_string())
+        );
         assert_eq!(api_config.session_url(), None);
         assert_eq!(api_config.user_query_key(), None);
     }

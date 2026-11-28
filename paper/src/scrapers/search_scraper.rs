@@ -54,6 +54,8 @@ impl SearchScraper {
                 };
                 search_scraper.search(text, next_page_url).await
             }
+            // PAIA is a patron API without a catalog search, PAIA libraries search via `search_api`
+            API::Paia { .. } => Err(PaperError::NotImplementedError),
         }
     }
 }

@@ -39,6 +39,11 @@ impl RenewalService {
                     Err(PaperError::MissingRenewalToken)
                 }
             }
+            // the renewal token of a PAIA loan is its item URI
+            API::Paia { .. } => match renewal_token {
+                Some(item_uri) => super::paia::renew(&configuration, &item_uri).await,
+                None => Err(PaperError::MissingRenewalToken),
+            },
             // signing in to VuFind or the K10plus SRU interface is not supported
             API::VuFind { .. } | API::K10plusSru { .. } => Err(PaperError::NotImplementedError),
         }
