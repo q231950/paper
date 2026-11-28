@@ -20,7 +20,8 @@ pub enum API {
         record_page_url: Option<String>,
     },
     /// The PAIA patron API of a GBV library, e.g. `https://paia.gbv.de/DE-1` for the
-    /// Staatsbibliothek zu Berlin. It is used to sign in and to load and renew loans and fees.
+    /// Staatsbibliothek zu Berlin or `https://paia.gbv.de/DE-18` for the Staats- und
+    /// Universitätsbibliothek Hamburg. It is used to sign in and to load and renew loans and fees.
     /// https://gbv.github.io/paia/paia.html
     Paia {
         base_url: String,
