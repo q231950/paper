@@ -32,12 +32,15 @@ impl LibraryList {
                     identifier: "MAGDEBURG".to_string(),
                     name: "Magdeburg".to_string(),
                     subtitle: "Universitätsbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://lbssbb.gbv.de".to_string(),
-                        catalog_url: "https://opac.lbs-magdeburg.gbv.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-Ma9)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-Ma9".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-ma9".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -45,12 +48,15 @@ impl LibraryList {
                     identifier: "LUENEBURG".to_string(),
                     name: "Lüneburg".to_string(),
                     subtitle: "Leuphana Universitätsbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://katalog.leuphana.gbv.de".to_string(),
-                        catalog_url: "https://katalog.leuphana.gbv.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-Luen4)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-Luen4".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-luen4".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -58,12 +64,15 @@ impl LibraryList {
                     identifier: "BRAUNSCHWEIG".to_string(),
                     name: "Braunschweig".to_string(),
                     subtitle: "Universitätsbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://lbsbrs.gbv.de".to_string(),
-                        catalog_url: "https://lbsbrs.gbv.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-84)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-84".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-84".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -72,12 +81,15 @@ impl LibraryList {
                     name: "Herzog August Bibliothek Wolfenbüttel".to_string(),
                     subtitle: "Forschungs- und Studienstätte für europäische Kulturgeschichte"
                         .to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://lbsbrs.gbv.de".to_string(),
-                        catalog_url: "https://lbsbrs.gbv.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-23)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-23".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-23".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -85,12 +97,15 @@ impl LibraryList {
                     identifier: "SHLB".to_string(),
                     name: "Kiel".to_string(),
                     subtitle: "Schleswig-Holsteinische Landesbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://katalog.ub.uni-kiel.de".to_string(),
-                        catalog_url: "https://katalog.ub.uni-kiel.de/DB=3".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-68)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-68".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-68".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -111,12 +126,15 @@ impl LibraryList {
                     identifier: "KIEL".to_string(),
                     name: "Kiel".to_string(),
                     subtitle: "Christian-Albrechts-Universität zu Kiel".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://katalog.ub.uni-kiel.de".to_string(),
-                        catalog_url: "https://katalog.ub.uni-kiel.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-8)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-8".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-8".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -124,12 +142,15 @@ impl LibraryList {
                     identifier: "ILFH".to_string(),
                     name: "Schmalkalden".to_string(),
                     subtitle: "Cellarius-Hochschulbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://opac.lbs-ilmenau.gbv.de".to_string(),
-                        catalog_url: "https://opac.lbs-ilmenau.gbv.de/DB=2".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-Shm2)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-Shm2".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-shm2".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -137,12 +158,15 @@ impl LibraryList {
                     identifier: "ILMENAU".to_string(),
                     name: "Ilmenau".to_string(),
                     subtitle: "Universitätsbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://opac.lbs-ilmenau.gbv.de".to_string(),
-                        catalog_url: "https://opac.lbs-ilmenau.gbv.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-Ilm1)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-Ilm1".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-ilm1".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -150,12 +174,15 @@ impl LibraryList {
                     identifier: "HKSF".to_string(),
                     name: "Hannover".to_string(),
                     subtitle: "Kurt-Schwitters-Forum".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://lbshan.gbv.de".to_string(),
-                        catalog_url: "https://lbshan.gbv.de/DB=11".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-960-3)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-960-3".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-960-3".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -163,12 +190,15 @@ impl LibraryList {
                     identifier: "HILDESHEIM".to_string(),
                     name: "Hildesheim".to_string(),
                     subtitle: "Universitätsbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://opac.lbs-hildesheim.gbv.de".to_string(),
-                        catalog_url: "https://opac.lbs-hildesheim.gbv.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-Hil2)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-Hil2".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-hil2".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -176,12 +206,15 @@ impl LibraryList {
                     identifier: "HFHH".to_string(),
                     name: "Hannover".to_string(),
                     subtitle: "Bibliothek der Hochschule Hannover".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://opac.tib.eu".to_string(),
-                        catalog_url: "https://opac.tib.eu/DB=4".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-960)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-960".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-960".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -189,25 +222,31 @@ impl LibraryList {
                     identifier: "LUH".to_string(),
                     name: "Hannover".to_string(),
                     subtitle: "Leibniz Universität Hannover".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://opac.tib.eu".to_string(),
-                        catalog_url: "https://opac.tib.eu/DB=12".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-89)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-89".to_string(),
                     },
-                    search_api: None,
-                    enabled_for_search: false,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-89".to_string(),
+                        record_page_url: None,
+                    }),
+                    enabled_for_search: true,
                     enabled_for_login: true,
                 },
                 Library {
                     identifier: "HELMUTSCHMIDT".to_string(),
                     name: "Helmut-Schmidt-Universität".to_string(),
                     subtitle: "Universitätsbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://lbshsu.gbv.de".to_string(),
-                        catalog_url: "https://lbshsu.gbv.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-705)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-705".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-705".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -215,12 +254,15 @@ impl LibraryList {
                     identifier: "HARBURG".to_string(),
                     name: "Hamburg-Harburg".to_string(),
                     subtitle: "Universitätsbibliothek der TUHH".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://katalog.b.tuhh.de".to_string(),
-                        catalog_url: "https://katalog.b.tuhh.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-830)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-830".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-830".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -228,12 +270,15 @@ impl LibraryList {
                     identifier: "HAFENCITYUNI".to_string(),
                     name: "Hamburg".to_string(),
                     subtitle: "HafenCity Universität".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://katalog.b.tuhh.de".to_string(),
-                        catalog_url: "https://katalog.b.tuhh.de/DB=22".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-1373)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-1373".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-1373".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -241,12 +286,15 @@ impl LibraryList {
                     identifier: "HANNOVER".to_string(),
                     name: "Hannover".to_string(),
                     subtitle: "Technische Informationsbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://lbshan.gbv.de".to_string(),
-                        catalog_url: "https://lbshan.gbv.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-89)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-89".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-89".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -280,12 +328,15 @@ impl LibraryList {
                     identifier: "ROSTOCK".to_string(),
                     name: "Rostock".to_string(),
                     subtitle: "Universitätsbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://opac.lbs-rostock.gbv.de".to_string(),
-                        catalog_url: "https://opac.lbs-rostock.gbv.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-28)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-28".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-28".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -293,25 +344,31 @@ impl LibraryList {
                     identifier: "GREIFSWALD".to_string(),
                     name: "Greifswald".to_string(),
                     subtitle: "Universitätsbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://lhgrw.gbv.de".to_string(),
-                        catalog_url: "https://lhgrw.gbv.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-9)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-9".to_string(),
                     },
-                    search_api: None,
-                    enabled_for_search: false,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-9".to_string(),
+                        record_page_url: None,
+                    }),
+                    enabled_for_search: true,
                     enabled_for_login: true,
                 },
                 Library {
                     identifier: "GOETTINGEN".to_string(),
                     name: "Göttingen".to_string(),
                     subtitle: "Staats und Universitätsbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://opac.sub.uni-goettingen.de".to_string(),
-                        catalog_url: "https://opac.sub.uni-goettingen.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-7)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-7".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-7".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -332,12 +389,15 @@ impl LibraryList {
                     identifier: "ERFURT".to_string(),
                     name: "Erfurt/Gotha".to_string(),
                     subtitle: "Universitäts- und Forschungsbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://opac.uni-erfurt.de".to_string(),
-                        catalog_url: "https://opac.uni-erfurt.de/DB=1".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-547)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-547".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-547".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -358,12 +418,15 @@ impl LibraryList {
                     identifier: "ANHALT".to_string(),
                     name: "Anhalt".to_string(),
                     subtitle: "Hochschule Anhalt".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://opac.lbs-anhalt.gbv.de".to_string(),
-                        catalog_url: "https://opac.lbs-anhalt.gbv.de".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-Kt1)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-Kt1".to_string(),
                     },
-                    search_api: None,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-kt1".to_string(),
+                        record_page_url: None,
+                    }),
                     enabled_for_search: true,
                     enabled_for_login: true,
                 },
@@ -371,13 +434,16 @@ impl LibraryList {
                     identifier: "COMMERZ_HH".to_string(),
                     name: "Hamburg".to_string(),
                     subtitle: "Commerzbibliothek".to_string(),
-                    api: API::Opc4v2_13Vzg6 {
-                        base_url: "https://lbsvz2.gbv.de".to_string(),
-                        catalog_url: "https://lbsvz2.gbv.de/DB=67".to_string(),
-                        user_query_key: "1000".to_string(),
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-205)
+                    api: API::Paia {
+                        base_url: "https://paia.gbv.de/DE-205".to_string(),
                     },
-                    search_api: None,
-                    enabled_for_search: false,
+                    // searches the K10plus SRU interface, which serves the catalog of this library
+                    search_api: Some(API::K10plusSru {
+                        database: "opac-de-205".to_string(),
+                        record_page_url: None,
+                    }),
+                    enabled_for_search: true,
                     enabled_for_login: true,
                 },
             ],
@@ -444,6 +510,69 @@ mod tests {
         );
         assert!(hamburg.enabled_for_search);
         assert!(hamburg.enabled_for_login);
+    }
+
+    #[test]
+    fn gbv_libraries_search_k10plus_and_sign_in_to_paia() {
+        let expected = [
+            ("MAGDEBURG", "DE-Ma9", "opac-de-ma9"),
+            ("LUENEBURG", "DE-Luen4", "opac-de-luen4"),
+            ("BRAUNSCHWEIG", "DE-84", "opac-de-84"),
+            ("WOLFENBUETTEL", "DE-23", "opac-de-23"),
+            ("SHLB", "DE-68", "opac-de-68"),
+            ("KIEL", "DE-8", "opac-de-8"),
+            ("ILFH", "DE-Shm2", "opac-de-shm2"),
+            ("ILMENAU", "DE-Ilm1", "opac-de-ilm1"),
+            ("HKSF", "DE-960-3", "opac-de-960-3"),
+            ("HILDESHEIM", "DE-Hil2", "opac-de-hil2"),
+            ("HFHH", "DE-960", "opac-de-960"),
+            ("HANNOVER", "DE-89", "opac-de-89"),
+            ("LUH", "DE-89", "opac-de-89"),
+            ("HELMUTSCHMIDT", "DE-705", "opac-de-705"),
+            ("HARBURG", "DE-830", "opac-de-830"),
+            ("HAFENCITYUNI", "DE-1373", "opac-de-1373"),
+            ("ROSTOCK", "DE-28", "opac-de-28"),
+            ("GREIFSWALD", "DE-9", "opac-de-9"),
+            ("GOETTINGEN", "DE-7", "opac-de-7"),
+            ("ERFURT", "DE-547", "opac-de-547"),
+            ("ANHALT", "DE-Kt1", "opac-de-kt1"),
+            ("COMMERZ_HH", "DE-205", "opac-de-205"),
+        ];
+        let list = LibraryList::new();
+
+        for (identifier, isil, database) in expected {
+            let library = list.library_for_identifier(identifier).unwrap();
+
+            assert_eq!(
+                library.api,
+                API::Paia {
+                    base_url: format!("https://paia.gbv.de/{isil}"),
+                },
+                "{identifier}"
+            );
+            assert_eq!(
+                library.search_api(),
+                API::K10plusSru {
+                    database: database.to_string(),
+                    record_page_url: None,
+                },
+                "{identifier}"
+            );
+            assert!(library.enabled_for_search, "{identifier}");
+            assert!(library.enabled_for_login, "{identifier}");
+        }
+    }
+
+    #[test]
+    fn libraries_without_paia_keep_their_opac() {
+        let list = LibraryList::new();
+
+        for identifier in ["MUTHESIUS", "WISMAR", "HAW"] {
+            let library = list.library_for_identifier(identifier).unwrap();
+
+            assert!(matches!(library.api, API::Opc4v2_13Vzg6 { .. }), "{identifier}");
+            assert_eq!(library.search_api, None, "{identifier}");
+        }
     }
 
     #[test]
