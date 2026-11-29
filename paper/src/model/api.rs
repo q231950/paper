@@ -1,3 +1,5 @@
+use super::AccountIdFormat;
+
 #[derive(uniffi::Enum, Clone, Debug, PartialEq)]
 pub enum API {
     HamburgPublic,
@@ -23,8 +25,13 @@ pub enum API {
     /// Staatsbibliothek zu Berlin or `https://paia.gbv.de/DE-18` for the Staats- und
     /// Universitätsbibliothek Hamburg. It is used to sign in and to load and renew loans and fees.
     /// https://gbv.github.io/paia/paia.html
+    ///
+    /// `account_id_format` turns the account ID the patron entered into the one the library's
+    /// PAIA interface expects, e.g. for the Staatsbibliothek zu Berlin. Without it the account ID
+    /// is used as entered.
     Paia {
         base_url: String,
+        account_id_format: Option<AccountIdFormat>,
     },
 }
 
@@ -35,7 +42,19 @@ impl API {
             API::Opc4v2_13Vzg6 { base_url, .. } => base_url.clone(),
             API::VuFind { base_url } => base_url.trim_end_matches('/').to_string(),
             API::K10plusSru { .. } => "https://sru.k10plus.de".to_string(),
-            API::Paia { base_url } => base_url.trim_end_matches('/').to_string(),
+            API::Paia { base_url, .. } => base_url.trim_end_matches('/').to_string(),
+        }
+    }
+
+    /// The account ID as the library system expects it to sign in, formatted with the
+    /// `account_id_format` of a PAIA library that has one, otherwise as entered
+    pub fn account_id(&self, account_id: &str) -> String {
+        match self {
+            API::Paia {
+                account_id_format: Some(format),
+                ..
+            } => format.format(account_id),
+            _ => account_id.to_string(),
         }
     }
 
@@ -79,7 +98,7 @@ impl API {
 
 #[cfg(test)]
 mod tests {
-    use crate::model::API;
+    use crate::model::{AccountIdFormat, API};
 
     #[test]
     fn test_login_url() {
@@ -143,6 +162,7 @@ mod tests {
     fn test_paia_urls() {
         let api_config = API::Paia {
             base_url: String::from("https://paia.gbv.de/DE-1/"),
+            account_id_format: None,
         };
 
         assert_eq!(api_config.base_url(), "https://paia.gbv.de/DE-1");
@@ -153,5 +173,36 @@ mod tests {
         );
         assert_eq!(api_config.session_url(), None);
         assert_eq!(api_config.user_query_key(), None);
+    }
+
+    #[test]
+    fn test_paia_account_id_without_format_is_used_as_entered() {
+        let api_config = API::Paia {
+            base_url: String::from("https://paia.gbv.de/DE-18"),
+            account_id_format: None,
+        };
+
+        assert_eq!(api_config.account_id(" 8125017 "), " 8125017 ");
+    }
+
+    #[test]
+    fn test_paia_account_id_with_format_is_formatted() {
+        let api_config = API::Paia {
+            base_url: String::from("https://paia.gbv.de/DE-1"),
+            account_id_format: Some(AccountIdFormat::StaatsbibliothekBerlin),
+        };
+
+        assert_eq!(api_config.account_id("8125017"), "008125017010");
+    }
+
+    #[test]
+    fn test_account_id_of_other_apis_is_used_as_entered() {
+        let api_config = API::Opc4v2_13Vzg6 {
+            base_url: String::from("https://example.com"),
+            catalog_url: String::from("https://example.com"),
+            user_query_key: String::from("1000"),
+        };
+
+        assert_eq!(api_config.account_id("8125017"), "8125017");
     }
 }

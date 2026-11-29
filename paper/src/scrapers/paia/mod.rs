@@ -69,6 +69,7 @@ mod tests {
             password: Some("secret".to_string()),
             api_configuration: API::Paia {
                 base_url: base_url.to_string(),
+                account_id_format: None,
             },
         }
     }
