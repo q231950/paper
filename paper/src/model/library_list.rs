@@ -1,4 +1,4 @@
-use super::{Library, API};
+use super::{AccountIdFormat, Library, API};
 
 #[derive(Debug, uniffi::Object)]
 pub struct LibraryList {
@@ -15,9 +15,11 @@ impl LibraryList {
                     identifier: "BERLIN".to_string(),
                     name: "Berlin".to_string(),
                     subtitle: "Staatsbibliothek Preußischer Kulturbesitz".to_string(),
-                    // signs in to PAIA, the patron API of the GBV (ISIL DE-1)
+                    // signs in to PAIA, the patron API of the GBV (ISIL DE-1), which expects the
+                    // number of the library card extended to 12 digits
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-1".to_string(),
+                        account_id_format: Some(AccountIdFormat::StaatsbibliothekBerlin),
                     },
                     // the K10plus SRU interface serves the catalog of the Staatsbibliothek, its
                     // StabiKat (https://stabikat.de) puts its VuFind behind a human verification
@@ -35,6 +37,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-Ma9)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-Ma9".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -51,6 +54,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-Luen4)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-Luen4".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -67,6 +71,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-84)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-84".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -84,6 +89,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-23)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-23".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -100,6 +106,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-68)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-68".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -129,6 +136,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-8)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-8".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -145,6 +153,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-Shm2)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-Shm2".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -161,6 +170,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-Ilm1)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-Ilm1".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -177,6 +187,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-960-3)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-960-3".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -193,6 +204,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-Hil2)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-Hil2".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -209,6 +221,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-960)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-960".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -225,6 +238,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-89)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-89".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -241,6 +255,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-705)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-705".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -257,6 +272,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-830)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-830".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -273,6 +289,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-1373)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-1373".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -289,6 +306,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-89)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-89".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -305,6 +323,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-18)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-18".to_string(),
+                        account_id_format: None,
                     },
                     // PAIA has no catalog search, the library keeps searching its LBS OPAC
                     search_api: Some(API::Opc4v2_13Vzg6 {
@@ -331,6 +350,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-28)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-28".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -347,6 +367,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-9)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-9".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -363,6 +384,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-7)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-7".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -392,6 +414,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-547)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-547".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -421,6 +444,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-Kt1)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-Kt1".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -437,6 +461,7 @@ impl LibraryList {
                     // signs in to PAIA, the patron API of the GBV (ISIL DE-205)
                     api: API::Paia {
                         base_url: "https://paia.gbv.de/DE-205".to_string(),
+                        account_id_format: None,
                     },
                     // searches the K10plus SRU interface, which serves the catalog of this library
                     search_api: Some(API::K10plusSru {
@@ -465,7 +490,7 @@ impl LibraryList {
 #[cfg(test)]
 mod tests {
     use super::LibraryList;
-    use crate::model::API;
+    use crate::model::{AccountIdFormat, API};
 
     #[test]
     fn berlin_searches_k10plus_and_signs_in_to_paia() {
@@ -475,6 +500,7 @@ mod tests {
             berlin.api,
             API::Paia {
                 base_url: "https://paia.gbv.de/DE-1".to_string(),
+                account_id_format: Some(AccountIdFormat::StaatsbibliothekBerlin),
             }
         );
         assert_eq!(
@@ -498,6 +524,7 @@ mod tests {
             hamburg.api,
             API::Paia {
                 base_url: "https://paia.gbv.de/DE-18".to_string(),
+                account_id_format: None,
             }
         );
         assert_eq!(
@@ -547,6 +574,7 @@ mod tests {
                 library.api,
                 API::Paia {
                     base_url: format!("https://paia.gbv.de/{isil}"),
+                    account_id_format: None,
                 },
                 "{identifier}"
             );
@@ -560,6 +588,24 @@ mod tests {
             );
             assert!(library.enabled_for_search, "{identifier}");
             assert!(library.enabled_for_login, "{identifier}");
+        }
+    }
+
+    #[test]
+    fn only_berlin_formats_the_account_id() {
+        for library in LibraryList::new().libraries() {
+            let format = match library.api {
+                API::Paia {
+                    account_id_format, ..
+                } => account_id_format,
+                _ => None,
+            };
+
+            if library.identifier == "BERLIN" {
+                assert_eq!(format, Some(AccountIdFormat::StaatsbibliothekBerlin));
+            } else {
+                assert_eq!(format, None, "{}", library.identifier);
+            }
         }
     }
 

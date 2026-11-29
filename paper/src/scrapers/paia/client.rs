@@ -290,10 +290,18 @@ fn login_error(failure: PaiaFailure) -> PaperError {
     }
 }
 
+/// The username and password to sign in with. The username is formatted with the library's
+/// `account_id_format`, if it has one, so that accounts keep the number of the library card the
+/// patron entered, and accounts added before a library got its format sign in, too.
 fn credentials(configuration: &Configuration) -> Result<(String, String), PaperError> {
-    match (&configuration.username, &configuration.password) {
+    let username = configuration
+        .username
+        .as_deref()
+        .map(|username| configuration.api_configuration.account_id(username));
+
+    match (username, &configuration.password) {
         (Some(username), Some(password)) if !username.is_empty() && !password.is_empty() => {
-            Ok((username.clone(), password.clone()))
+            Ok((username, password.clone()))
         }
         _ => Err(PaperError::CredentialsBadInput),
     }
@@ -305,7 +313,7 @@ mod tests {
 
     use super::*;
     use crate::scrapers::paia::test_server::serve;
-    use crate::model::API;
+    use crate::model::{AccountIdFormat, API};
 
     fn fixture(path: &str) -> String {
         fs::read_to_string(format!("src/fixtures/paia/{}", path))
@@ -318,6 +326,18 @@ mod tests {
             password: Some("secret".to_string()),
             api_configuration: API::Paia {
                 base_url: base_url.to_string(),
+                account_id_format: None,
+            },
+        }
+    }
+
+    fn berlin_configuration(base_url: &str, username: &str) -> Configuration {
+        Configuration {
+            username: Some(username.to_string()),
+            password: Some("secret".to_string()),
+            api_configuration: API::Paia {
+                base_url: base_url.to_string(),
+                account_id_format: Some(AccountIdFormat::StaatsbibliothekBerlin),
             },
         }
     }
@@ -440,6 +460,45 @@ mod tests {
 
         configuration.password = None;
         assert_eq!(credentials(&configuration), Err(PaperError::CredentialsBadInput));
+    }
+
+    #[test]
+    fn test_credentials_without_account_id_format_keep_the_username() {
+        let configuration = configuration("https://paia.gbv.de/DE-18");
+
+        assert_eq!(
+            credentials(&configuration),
+            Ok(("00180000001".to_string(), "secret".to_string()))
+        );
+    }
+
+    #[test]
+    fn test_credentials_format_the_username() {
+        let configuration = berlin_configuration("https://paia.gbv.de/DE-1", " 8125017 ");
+
+        assert_eq!(
+            credentials(&configuration),
+            Ok(("008125017010".to_string(), "secret".to_string()))
+        );
+    }
+
+    #[test]
+    fn test_credentials_with_a_blank_formatted_username_are_bad_input() {
+        let configuration = berlin_configuration("https://paia.gbv.de/DE-1", "   ");
+
+        assert_eq!(credentials(&configuration), Err(PaperError::CredentialsBadInput));
+    }
+
+    #[tokio::test]
+    async fn test_sign_in_with_the_formatted_username() {
+        let (base_url, server) = serve(vec![(200, fixture("login/login.json"))]).await;
+
+        PaiaSession::sign_in(&berlin_configuration(&base_url, "8125017"))
+            .await
+            .unwrap();
+        let requests = server.await.unwrap();
+
+        assert!(requests[0].contains("username=008125017010"));
     }
 
     #[tokio::test]

@@ -1,6 +1,9 @@
 pub use self::account_info::AccountInfo;
 mod account_info;
 
+pub use self::account_id_format::AccountIdFormat;
+mod account_id_format;
+
 pub use self::api::API;
 mod api;
 
