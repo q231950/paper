@@ -12,6 +12,9 @@ paper/paper-package/.swiftpm
 paper/paper-package/PaperFFI.xcframework
 paper/Paper
 paper/generated
+kotlin-smoke-test/build
+kotlin-smoke-test/.gradle
+kotlin-smoke-test/.kotlin
 paper/paper-package/RustFramework.xcframework
 .build
 .swiftpm/xcode/xcshareddata

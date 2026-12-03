@@ -61,3 +61,31 @@ For Apple builds the cargo-swift crate is used. **A matching version for the pin
 
 The current version of cargo-swift compatible with uniffi is **0.9.0**. To install it, run:
 `cargo install cargo-swift@^0.9.0`
+
+## Make Kotlin bindings
+
+Android loads paper as a shared library, `libpaper.so`, through the Kotlin bindings that uniffi generates (package `dev.neoneon.paper`, configured in `paper/uniffi.toml`). The Android build differs from the Apple build in two ways:
+
+- TLS is rustls with bundled web PKI roots instead of native-tls, so no OpenSSL is cross-compiled. Apple and Linux builds keep native-tls.
+- The `openai-recommender` feature (the OpenAI `Recommender`) is off. It is on by default, so Apple builds and the CLI keep it.
+
+You need rustup, the Android NDK r28 or later (`ANDROID_NDK_HOME` pointing at it) and cargo-ndk. Install the Rust targets and cargo-ndk once:
+
+`$ make prepare-android`
+
+Then build:
+
+`$ cd paper; make android` (debug) or `$ cd paper; make android-release`
+
+This writes to `paper/generated/android` (override with `ANDROID_OUT=<dir>`):
+
+- `jniLibs/arm64-v8a`, `jniLibs/armeabi-v7a`, `jniLibs/x86_64`: `libpaper.so`, linked with 16 KB page alignment, which Google Play requires
+- `kotlin/`: the Kotlin bindings
+
+and the build machine's `libpaper` to `paper/generated/host` (override with `HOST_OUT=<dir>`), for JVM tests, where it goes on `jna.library.path`. The Kotlin bindings are generated from this host library, which has the same exports as the Android libraries but keeps its symbols. `make host` and `make kotlin-bindings` build only these two, without the NDK.
+
+The bindings need `net.java.dev.jna:jna` (the AAR on Android, the JAR on the JVM) and `kotlinx-coroutines-core`.
+
+`kotlin-smoke-test/` is a Gradle project that loads the host library through JNA and calls into paper:
+
+`$ cd paper; make kotlin-bindings; cd ../kotlin-smoke-test; gradle test`
