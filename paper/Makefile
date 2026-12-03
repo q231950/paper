@@ -1,5 +1,9 @@
+# Match the platforms in Package.swift. Without them rustc links the iOS cdylib for iOS 10,
+# which lacks ___chkstk_darwin that aws-lc-sys (rustls, via async-openai) needs.
+APPLE_ENV := IPHONEOS_DEPLOYMENT_TARGET=13.0 MACOSX_DEPLOYMENT_TARGET=10.15
+
 apple:
-	cargo swift package --name Paper --platforms ios --platforms macos
+	$(APPLE_ENV) cargo swift package --name Paper --platforms ios --platforms macos
 	rm -rf paper-package/RustFramework.xcframework
 	cp -r ./Paper/RustFramework.xcframework ./paper-package/RustFramework.xcframework
 	sh fix-xcframework.sh paper-package/RustFramework.xcframework
@@ -8,7 +12,7 @@ apple:
 	cp ./Paper/Sources/Paper/Paper.swift ./paper-package/Sources/Paper/Paper.swift
 
 apple-release:
-	cargo swift package --name Paper --platforms ios --release
+	$(APPLE_ENV) cargo swift package --name Paper --platforms ios --release
 	rm -rf paper-package/RustFramework.xcframework
 	cp -r ./Paper/RustFramework.xcframework ./paper-package/RustFramework.xcframework
 	sh fix-xcframework.sh paper-package/RustFramework.xcframework
